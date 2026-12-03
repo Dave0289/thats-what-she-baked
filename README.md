@@ -1,7 +1,11 @@
 # That's What She Baked.
 
-Website for That's What She Baked. — *Innocent until proven delicious.*
+*Innocent until proven delicious.* Website for a home bakery selling hand-dipped treats at farmers markets around Punta Gorda, FL.
 
-A static site: open `index.html` in a browser. Images are in `images/`.
+Live at https://thatswhatshebaked.shop
 
-Still to fill in: anything in [brackets] (contact details, truffle bundle price, notice period, pickup/delivery).
+- `index.html` – the public page (menu, coming-soon notice, market schedule)
+- `admin/` – the market schedule editor, used from a phone (password protected)
+- `images/` – product photos and logo
+
+The market schedule is stored by a small Cloudflare Worker at `api.thatswhatshebaked.shop`, so updating it never needs a code change.

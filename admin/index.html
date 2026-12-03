@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="apple-touch-icon" href="../images/favicon.png">
 <title>Market schedule · That's What She Baked.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Pinyon+Script&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,10 +18,10 @@ h1{font-family:'Pinyon Script',cursive;font-weight:400;font-size:52px;color:#973
 .card{background:#fff;border:1px solid #FAC99E;border-radius:20px;padding:20px;margin-bottom:16px}
 h2{font-family:'Cinzel',serif;font-size:17px;margin:0 0 14px}
 label{display:flex;flex-direction:column;gap:5px;font-family:'Cinzel',serif;font-size:12px;font-weight:700;margin-bottom:12px}
-input,select{font:inherit;font-family:'EB Garamond',serif;font-size:18px;color:#702604;padding:12px;border:1px solid #F5AB73;border-radius:12px;background:#fff;width:100%;min-height:48px}
+input,select{font:inherit;font-family:'EB Garamond',serif;font-size:18px;color:#702604;padding:12px;border:1px solid #C35018;border-radius:12px;background:#fff;width:100%;min-height:48px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 button{font-family:'Cinzel',serif;font-weight:700;font-size:15px;color:#702604;background:linear-gradient(180deg,#FAC99E,#F5AB73);border:0;border-radius:999px;padding:14px 22px;min-height:48px;cursor:pointer;width:100%}
-button.ghost{background:transparent;border:1.5px solid #C35018;width:auto;padding:8px 16px;min-height:40px;font-size:12px}
+button.ghost{background:transparent;border:1.5px solid #C35018;width:auto;padding:8px 16px;min-height:44px;font-size:12px}
 button.danger{border-color:#973C10;color:#973C10}
 .check{flex-direction:row;align-items:center;gap:10px;font-family:'EB Garamond',serif;font-size:17px;font-weight:400}
 .check input{width:22px;height:22px;min-height:0}
@@ -30,12 +32,15 @@ button.danger{border-color:#973C10;color:#973C10}
 .date small{font-size:11px;letter-spacing:.08em}
 .info{flex:1;min-width:0}
 .info strong{font-family:'Cinzel',serif;font-size:15px;display:block}
-.actions{display:flex;flex-direction:column;gap:6px}
-.msg{padding:12px 16px;border-radius:12px;margin-bottom:16px;font-size:17px}
+.actions{display:flex;flex-direction:column;gap:12px}
+.msg{position:sticky;top:8px;z-index:5;padding:12px 16px;border-radius:12px;margin-bottom:16px;font-size:17px;box-shadow:0 2px 8px rgba(112,38,4,.15)}
 .ok{background:#E6F2E6;color:#1E5A1E}.err{background:#FBE3DA;color:#8A2A0A}
 .hidden{display:none}
 .muted{color:#9B5C41;font-size:16px}
 a{color:#973C10}
+.foot a{display:inline-block;padding:12px 8px}
+button:disabled{opacity:.6}
+.info .note{font-style:italic}
 </style>
 </head>
 <body>
@@ -85,50 +90,61 @@ a{color:#973C10}
 <div id="list"><p class="muted">Loading…</p></div>
 </section>
 
-<p style="text-align:center" class="muted"><a href="../#markets">View the website</a> · <a href="#" id="logout">Sign out</a></p>
+<p style="text-align:center" class="muted foot"><a href="../#markets">View the website</a> · <a href="#" id="logout">Sign out</a></p>
 </div>
 </main>
 
 <script>
 const API = "https://api.thatswhatshebaked.shop/events";
-let pw = "", events = [], editing = -1;
+let pw = "", events = [], editingKey = null;
 const $ = (id) => document.getElementById(id);
+const keyOf = (e) => JSON.stringify([e.date, e.start, e.end, e.name, e.address, e.note || ""]);
 const store = {
   get() { try { return localStorage.getItem("twsb_pw") || sessionStorage.getItem("twsb_pw") || ""; } catch { return ""; } },
-  set(v, remember) { try { (remember ? localStorage : sessionStorage).setItem("twsb_pw", v); } catch {} },
+  remembered() { try { return !!localStorage.getItem("twsb_pw"); } catch { return false; } },
+  set(v, remember) { try { this.clear(); (remember ? localStorage : sessionStorage).setItem("twsb_pw", v); } catch {} },
   clear() { try { localStorage.removeItem("twsb_pw"); sessionStorage.removeItem("twsb_pw"); } catch {} },
 };
 function show(text, ok) {
   const m = $("msg"); m.textContent = text; m.className = "msg " + (ok ? "ok" : "err");
-  clearTimeout(show.t); show.t = setTimeout(() => m.classList.add("hidden"), 4000);
+  clearTimeout(show.t); show.t = setTimeout(() => m.classList.add("hidden"), 5000);
 }
+const OFFLINE = "Couldn't reach the schedule. Check your signal and try again.";
 function fmtTime(t) {
   if (!t) return ""; const [h, m] = t.split(":").map(Number);
   return ((h % 12) || 12) + (m ? ":" + String(m).padStart(2, "0") : "") + (h < 12 ? " AM" : " PM");
 }
-function todayStr() { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+function ymd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function todayStr() { return ymd(new Date()); }
+function authHeader() { return { "Authorization": "Bearer " + pw, "Content-Type": "application/json" }; }
 
-async function load() {
+async function fetchAll() {
   const r = await fetch(API + "?all=1", { cache: "no-store" });
-  events = await r.json(); render();
+  if (!r.ok) throw new Error("load");
+  const list = await r.json(); if (!Array.isArray(list)) throw new Error("load");
+  return list;
 }
-async function save(next, successText) {
+// change(list) gets the freshest list and returns the new one (or null to cancel)
+async function save(change, successText) {
   $("saveBtn").disabled = true;
   try {
-    const r = await fetch(API, { method: "PUT", headers: { "Authorization": "Bearer " + pw, "Content-Type": "application/json" }, body: JSON.stringify(next) });
+    let fresh; try { fresh = await fetchAll(); } catch { show(OFFLINE, false); return false; }
+    const next = change(fresh);
+    if (!next) return false;
+    let r; try { r = await fetch(API, { method: "PUT", headers: authHeader(), body: JSON.stringify(next) }); }
+    catch { show(OFFLINE, false); return false; }
     const data = await r.json().catch(() => ({}));
-    if (r.status === 401) { store.clear(); location.reload(); return false; }
+    if (r.status === 401) { store.clear(); show("Your password has changed. Please sign in again.", false); setTimeout(() => location.reload(), 1500); return false; }
     if (!r.ok) { show(data.error || "Couldn't save. Try again.", false); return false; }
-    await load(); show(successText, true); return true;
-  } catch { show("No connection. Try again.", false); return false; }
-  finally { $("saveBtn").disabled = false; }
+    events = Array.isArray(data.events) ? data.events : next; render(); show(successText, true); return true;
+  } finally { $("saveBtn").disabled = false; }
 }
 function render() {
   const t = todayStr();
-  const upcoming = events.map((e, i) => ({ e, i })).filter(({ e }) => e.date >= t);
+  const upcoming = events.filter((e) => e.date >= t);
   const list = $("list"); list.innerHTML = "";
   if (!upcoming.length) { list.innerHTML = '<p class="muted">No upcoming markets yet. Add one above.</p>'; return; }
-  for (const { e, i } of upcoming) {
+  for (const e of upcoming) {
     const d = new Date(e.date + "T12:00:00");
     const row = document.createElement("div"); row.className = "ev";
     const date = document.createElement("div"); date.className = "date";
@@ -141,53 +157,69 @@ function render() {
     const p = document.createElement("div"); p.className = "muted";
     p.textContent = [e.start && fmtTime(e.start) + (e.end ? "–" + fmtTime(e.end) : ""), e.address].filter(Boolean).join(" · ");
     info.append(s, p);
+    if (e.note) { const n = document.createElement("div"); n.className = "muted note"; n.textContent = e.note; info.append(n); }
     const act = document.createElement("div"); act.className = "actions";
     const ed = document.createElement("button"); ed.className = "ghost"; ed.type = "button"; ed.textContent = "Edit";
-    ed.onclick = () => startEdit(i);
+    ed.onclick = () => startEdit(e);
     const del = document.createElement("button"); del.className = "ghost danger"; del.type = "button"; del.textContent = "Delete";
+    const k = keyOf(e);
     del.onclick = async () => {
-      if (del.dataset.armed) { await save(events.filter((_, j) => j !== i), "Market removed."); }
-      else { del.dataset.armed = "1"; del.textContent = "Tap to confirm"; setTimeout(() => { delete del.dataset.armed; del.textContent = "Delete"; }, 3000); }
+      if (!del.dataset.armed) { del.dataset.armed = "1"; del.textContent = "Tap to confirm"; setTimeout(() => { delete del.dataset.armed; del.textContent = "Delete"; }, 3000); return; }
+      resetForm();
+      await save((fresh) => { const i = fresh.findIndex((x) => keyOf(x) === k); if (i < 0) return fresh; return fresh.filter((_, j) => j !== i); }, "Market removed.");
     };
     act.append(ed, del); row.append(date, info, act); list.append(row);
   }
 }
-function startEdit(i) {
-  const e = events[i]; editing = i;
+function startEdit(e) {
+  editingKey = keyOf(e);
   $("name").value = e.name; $("date").value = e.date; $("start").value = e.start; $("end").value = e.end;
   $("address").value = e.address; $("note").value = e.note || "";
   $("formTitle").textContent = "Edit market"; $("repeatWrap").classList.add("hidden");
   $("cancelEdit").classList.remove("hidden"); window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function resetForm() {
-  editing = -1; $("evForm").reset(); $("start").value = "08:00"; $("end").value = "13:00";
+  editingKey = null; $("evForm").reset(); $("start").value = "08:00"; $("end").value = "13:00";
   $("formTitle").textContent = "Add a market"; $("repeatWrap").classList.remove("hidden"); $("cancelEdit").classList.add("hidden");
 }
 $("cancelEdit").onclick = resetForm;
 $("evForm").onsubmit = async (ev) => {
   ev.preventDefault();
   const base = { name: $("name").value.trim(), date: $("date").value, start: $("start").value, end: $("end").value, address: $("address").value.trim(), note: $("note").value.trim() };
-  let next;
-  if (editing >= 0) { next = events.slice(); next[editing] = base; }
-  else {
+  let ok;
+  if (editingKey) {
+    const k = editingKey;
+    ok = await save((fresh) => {
+      const i = fresh.findIndex((x) => keyOf(x) === k);
+      if (i < 0) { show("That market was changed somewhere else. Your list is refreshed, try again.", false); events = fresh; render(); return null; }
+      const next = fresh.slice(); next[i] = base; return next;
+    }, "Market updated.");
+  } else {
     const n = Number($("repeat").value), added = [];
-    for (let k = 0; k < n; k++) { const d = new Date(base.date + "T12:00:00"); d.setDate(d.getDate() + 7 * k); added.push({ ...base, date: d.toISOString().slice(0, 10) }); }
-    next = events.concat(added);
+    for (let k = 0; k < n; k++) { const d = new Date(base.date + "T12:00:00"); d.setDate(d.getDate() + 7 * k); added.push({ ...base, date: ymd(d) }); }
+    ok = await save((fresh) => fresh.concat(added), n > 1 ? n + " market dates added. They're on the website now." : "Market added. It's on the website now.");
   }
-  if (await save(next, editing >= 0 ? "Market updated." : "Market added. It's on the website now.")) resetForm();
+  if (ok) resetForm();
 };
 async function enter(p, remember) {
-  pw = p;
-  // check the password with a no-change save of the current list
-  const r = await fetch(API + "?all=1", { cache: "no-store" }); events = await r.json();
-  const t = await fetch(API, { method: "PUT", headers: { "Authorization": "Bearer " + pw, "Content-Type": "application/json" }, body: JSON.stringify(events) });
-  if (t.status === 401) { store.clear(); show("That password didn't work.", false); return; }
-  store.set(pw, remember);
-  $("login").classList.add("hidden"); $("app").classList.remove("hidden"); render();
+  const btn = $("loginForm").querySelector("button");
+  btn.disabled = true; btn.textContent = "Checking…";
+  try {
+    pw = p;
+    let t;
+    try { t = await fetch(API + "?check=1", { method: "PUT", headers: authHeader(), body: "[]" }); }
+    catch (e) { show(/ISO-8859|non ISO|Invalid/.test(String(e)) ? "That password has a character this page can't send. Try retyping it." : OFFLINE, false); return; }
+    if (t.status === 401) { store.clear(); show("That password didn't work.", false); return; }
+    if (t.status === 429) { show("Too many tries. Wait 15 minutes and try again.", false); return; }
+    if (!t.ok) { show(OFFLINE, false); return; }
+    try { events = await fetchAll(); } catch { show(OFFLINE, false); return; }
+    store.set(pw, remember);
+    $("login").classList.add("hidden"); $("app").classList.remove("hidden"); render();
+  } finally { btn.disabled = false; btn.textContent = "Open schedule"; }
 }
 $("loginForm").onsubmit = (ev) => { ev.preventDefault(); enter($("pw").value, $("remember").checked); };
 $("logout").onclick = (ev) => { ev.preventDefault(); store.clear(); location.reload(); };
-const saved = store.get(); if (saved) enter(saved, true);
+const saved = store.get(); if (saved) enter(saved, store.remembered());
 </script>
 </body>
 </html>
