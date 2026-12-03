@@ -12,7 +12,21 @@ body{margin:0;background:#FEF5EC}
 a{color:#973C10}a:hover{color:#702604}
 input,select,textarea,button{font:inherit}
 </style>
-<style>html{scroll-behavior:smooth} img{max-width:100%}</style>
+<style>html{scroll-behavior:smooth} img{max-width:100%} *{box-sizing:border-box}
+@media (max-width: 700px){
+  nav[aria-label="Main"]{gap:6px 16px !important;font-size:12px !important;padding:12px 16px !important;border-radius:22px !important}
+  h2{font-size:clamp(44px,13vw,60px) !important}
+  #order h2{font-size:34px !important}
+  section > div[style*="border-radius: 28px"]{padding:24px 18px !important}
+  form{grid-template-columns:minmax(0,1fr) !important;padding:22px !important}
+  #top p{font-size:18px !important}
+  #truffles div[style*="repeat(3"]{gap:10px !important}
+  #truffles h3{font-size:26px !important}
+  #truffles p{font-size:14px !important}
+  #dipped article h3, #bundles article h3{font-size:34px !important}
+  #dipped article img{aspect-ratio:16/9 !important}
+}
+</style>
 </head>
 <body>
 
@@ -157,7 +171,7 @@ input,select,textarea,button{font:inherit}
 <img src="images/b1.png" alt="The Sweet Little Something gift box" style="width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px" />
 <h3 style="margin: 4px 0 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 36px; line-height: 1.1; color: #973C10">The Sweet Little Something</h3>
 <p style="margin: 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">10-piece collection</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.45">2 "each": cake pops, cakecicles, rice krispies, pretzels, Oreos</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.45">2 each: cake pops, cakecicles, rice krispies, pretzels, Oreos</p>
 <a href="#order" style="margin-top: 8px; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; color: #702604; text-decoration: none; background: linear-gradient(180deg, #FAC99E, #F5AB73); padding: 11px 22px; border-radius: 999px">Order now →</a>
 </article>
 
@@ -165,7 +179,7 @@ input,select,textarea,button{font:inherit}
 <img src="images/b2.png" alt="The Darling Box gift box" style="width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px" />
 <h3 style="margin: 4px 0 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 36px; line-height: 1.1; color: #973C10">The Darling Box</h3>
 <p style="margin: 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">20-piece collection</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.45">4 "each": cake pops, cakecicles, rice krispies, pretzels, Oreos</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.45">4 each: cake pops, cakecicles, rice krispies, pretzels, Oreos</p>
 <a href="#order" style="margin-top: 8px; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; color: #702604; text-decoration: none; background: linear-gradient(180deg, #FAC99E, #F5AB73); padding: 11px 22px; border-radius: 999px">Order now →</a>
 </article>
 
@@ -173,7 +187,7 @@ input,select,textarea,button{font:inherit}
 <img src="images/b3.png" alt="The Indulgence Collection gift box" style="width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px" />
 <h3 style="margin: 4px 0 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 36px; line-height: 1.1; color: #973C10">The Indulgence Collection</h3>
 <p style="margin: 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">30-piece collection</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.45">6 "each": cake pops, cakecicles, rice krispies, pretzels, Oreos</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.45">6 each: cake pops, cakecicles, rice krispies, pretzels, Oreos</p>
 <a href="#order" style="margin-top: 8px; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; color: #702604; text-decoration: none; background: linear-gradient(180deg, #FAC99E, #F5AB73); padding: 11px 22px; border-radius: 999px">Order now →</a>
 </article>
 
@@ -181,7 +195,7 @@ input,select,textarea,button{font:inherit}
 <img src="images/b4.png" alt="The Grand Affair gift box" style="width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px" />
 <h3 style="margin: 4px 0 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 36px; line-height: 1.1; color: #973C10">The Grand Affair</h3>
 <p style="margin: 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">50-piece collection</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.45">10 "each": cake pops, cakecicles, rice krispies, pretzels, Oreos</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.45">10 each: cake pops, cakecicles, rice krispies, pretzels, Oreos</p>
 <a href="#order" style="margin-top: 8px; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; color: #702604; text-decoration: none; background: linear-gradient(180deg, #FAC99E, #F5AB73); padding: 11px 22px; border-radius: 999px">Order now →</a>
 </article>
 
