@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>That's What She Baked — home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Pinyon+Script&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FEF5EC}
+a{color:#973C10}a:hover{color:#702604}
+input,select,textarea,button{font:inherit}@media (max-width: 700px){nav[aria-label="Main"]{gap:6px 16px !important;font-size:12px !important;padding:12px 16px !important;border-radius:22px !important}h2{font-size:clamp(44px,13vw,60px) !important}#markets h2{font-size:34px !important}section > div[style*="border-radius: 28px"]{padding:24px 18px !important}nav[aria-label="Main"] a{padding:15px 6px !important}#top p{font-size:18px !important}#truffles div[style*="repeat(3"]{gap:10px !important}#truffles h3{font-size:26px !important}#truffles p{font-size:14px !important}#dipped article h3, #bundles article h3{font-size:34px !important}}
+</style>
+</helmet>
+<div style="font-family: 'EB Garamond', Georgia, serif; color: #702604; background: #FEF5EC; width: 100%">
+
+<header style="padding: 18px 20px 0">
+<nav aria-label="Main" style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 30px; padding: 14px 28px; border: 1px solid #FAC99E; border-radius: 999px; background: #FFFAF4; font-family: 'Cinzel', serif; font-weight: 700; font-size: 14px; letter-spacing: 0.04em">
+<a href="#top" style="color: #702604; text-decoration: none">Home</a>
+<a href="#dipped" style="color: #702604; text-decoration: none">Dipped Deliciousness</a>
+<a href="#bundles" style="color: #702604; text-decoration: none">Signature Bundles</a>
+<a href="#custom" style="color: #702604; text-decoration: none">Custom Creations</a>
+<a href="#truffles" style="color: #702604; text-decoration: none">Truffles</a>
+<a href="#markets" style="color: #702604; text-decoration: none; background: linear-gradient(180deg, #FAC99E, #F5AB73); padding: 9px 18px; border-radius: 999px">Find us</a>
+</nav>
+</header>
+
+<section id="top" style="max-width: 1100px; margin: 0 auto; padding: 24px 20px 40px; text-align: center">
+<h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0">That's What She Baked. Hand-dipped treats in Punta Gorda, FL</h1>
+<img src="/_blob/37c39501c3a6fe7f30647a5ad36a18e1" alt="That's What She Baked. Innocent until proven delicious." style="width: 100%; max-width: 860px; height: auto; display: block; margin: 0 auto" />
+<p style="margin: 8px auto 0; max-width: 620px; font-size: 21px; line-height: 1.55">Hand-dipped cake pops, cakecicles, pretzels and more, dressed up for every occasion and made fresh in small batches.</p>
+<p style="margin: 14px auto 0; display: inline-block; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; background: #F9E1CA; padding: 8px 18px; border-radius: 999px">Online ordering coming soon · Find us at local farmers markets</p>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px">
+<a href="#dipped" style="font-family: 'Cinzel', serif; font-weight: 700; font-size: 15px; color: #702604; text-decoration: none; background: linear-gradient(180deg, #FAC99E, #F5AB73); padding: 15px 30px; border-radius: 999px; box-shadow: 0 2px 0 #C35018">See the treats</a>
+<a href="#markets" style="font-family: 'Cinzel', serif; font-weight: 700; font-size: 15px; color: #702604; text-decoration: none; border: 1.5px solid #C35018; padding: 14px 28px; border-radius: 999px">Find us at the market</a>
+</div>
+</section>
+
+<section id="dipped" style="max-width: 1140px; margin: 0 auto; padding: 56px 20px">
+<div style="text-align: center; margin-bottom: 36px">
+<h2 style="margin: 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 72px; line-height: 1.1; color: {{accent}}">Dipped Deliciousness</h2>
+<p style="margin: 6px 0 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: 14px; letter-spacing: 0.12em">Our signature hand-dipped treats, made fresh for every occasion.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px">
+<sc-for list="{{treats}}" as="t" hint-placeholder-count="5">
+<article style="background: #F9E1CA; border-radius: 22px; padding: 14px 16px 20px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<img src="{{t.img}}" alt="{{t.name}}" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px" />
+<h3 style="margin: 4px 0 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 38px; line-height: 1.1; color: {{accent}}">{{t.name}}</h3>
+<dl style="margin: 0; width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; font-size: 18px">
+<dt>1 piece</dt><dd style="margin: 0; font-weight: 600">{{t.p1}}</dd>
+<dt>6 pieces</dt><dd style="margin: 0; font-weight: 600">{{t.p6}}</dd>
+<dt>12 pieces</dt><dd style="margin: 0; font-weight: 600">{{t.p12}}</dd>
+</dl>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="styles-h" style="max-width: 1140px; margin: 0 auto; padding: 0 20px 56px">
+<div style="background: #FFFAF4; border: 1px solid #FAC99E; border-radius: 28px; padding: 36px 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div style="flex: 1 1 220px; min-width: 0; text-align: center">
+<h2 id="styles-h" style="margin: 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 54px; line-height: 1.05; color: {{accent}}">Choose Your Dipper Style</h2>
+<p style="margin: 14px 0 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: 13px; line-height: 1.6; letter-spacing: 0.06em">All five dipped treats come in three beautiful styles. You choose the look that fits your occasion.</p>
+</div>
+<div style="flex: 3 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px">
+<sc-for list="{{styles}}" as="s" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px">
+<img src="{{s.img}}" alt="{{s.name}} style" style="width: 140px; height: 132px; object-fit: cover; border-radius: 16px" />
+<h3 style="margin: 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 32px; color: {{accent}}">{{s.name}}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.4">{{s.desc}}</p>
+<span style="margin-top: 4px; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; background: #F9E1CA; padding: 7px 16px; border-radius: 999px">{{s.price}}</span>
+</div>
+</sc-for>
+</div>
+<table style="flex: 1 1 240px; min-width: 0; border-collapse: collapse; font-size: 17px; text-align: center">
+<caption style="font-family: 'Cinzel', serif; font-weight: 700; font-size: 15px; letter-spacing: 0.06em; padding-bottom: 10px">Decorating upgrades</caption>
+<thead><tr style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.04em"><th style="padding: 6px; text-align: left">Qty</th><th style="padding: 6px">Pearl Perfection</th><th style="padding: 6px">The Grand Décor</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #FAC99E"><td style="padding: 8px 6px; text-align: left">1</td><td style="padding: 8px 6px; font-weight: 600">+$0.75</td><td style="padding: 8px 6px; font-weight: 600">+$1.50</td></tr>
+<tr style="border-top: 1px solid #FAC99E"><td style="padding: 8px 6px; text-align: left">6</td><td style="padding: 8px 6px; font-weight: 600">+$4.50</td><td style="padding: 8px 6px; font-weight: 600">+$9.00</td></tr>
+<tr style="border-top: 1px solid #FAC99E"><td style="padding: 8px 6px; text-align: left">12</td><td style="padding: 8px 6px; font-weight: 600">+$9.00</td><td style="padding: 8px 6px; font-weight: 600">+$18.00</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="bundles" style="background: #F9E1CA">
+<div style="max-width: 1140px; margin: 0 auto; padding: 64px 20px">
+<div style="text-align: center; margin-bottom: 36px">
+<h2 style="margin: 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 72px; line-height: 1.1; color: {{accent}}">Signature Bundles</h2>
+<p style="margin: 6px 0 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: 14px; letter-spacing: 0.12em">Curated assortments of our most-loved dipped treats.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px">
+<sc-for list="{{bundles}}" as="b" hint-placeholder-count="4">
+<article style="background: #FEF5EC; border-radius: 22px; padding: 16px 18px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px">
+<img src="{{b.img}}" alt="{{b.name}} gift box" style="width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px" />
+<h3 style="margin: 4px 0 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 36px; line-height: 1.1; color: {{accent}}">{{b.name}}</h3>
+<p style="margin: 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; letter-spacing: 0.08em">{{b.size}}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.45">{{b.mix}}</p>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="custom" style="max-width: 1140px; margin: 0 auto; padding: 64px 20px; display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
+<h2 style="flex: 1 1 220px; margin: 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 76px; line-height: 1; color: {{accent}}">Custom Creations</h2>
+<img src="/_blob/539166e967bb1e5399754f02d8f9320f" alt="Custom-decorated dipped treats with roses, butterflies and a heart pretzel" style="flex: 2 1 420px; min-width: 0; width: 100%; border-radius: 22px" />
+<div style="flex: 1 1 260px; min-width: 0">
+<p style="margin: 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 17px; line-height: 1.4">Have a unique idea? Let's bring it to life!</p>
+<p style="margin: 12px 0 0; font-size: 18px; line-height: 1.5">From special themes to custom colors and designs, we'll create dipped treats as unique as your occasion.</p>
+<a href="#markets" style="display: inline-block; margin-top: 18px; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; color: #702604; text-decoration: none; background: linear-gradient(180deg, #FAC99E, #F5AB73); padding: 14px 24px; border-radius: 999px">Ask us at the market →</a>
+</div>
+</section>
+
+<section id="truffles" style="max-width: 1140px; margin: 0 auto; padding: 0 20px 64px">
+<div style="background: #F9E1CA; border-radius: 28px; padding: 36px 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<div style="flex: 1 1 200px; min-width: 0; text-align: center">
+<h2 style="margin: 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 68px; line-height: 1; color: {{accent}}">Truffles</h2>
+<p style="margin: 10px 0 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 14px; line-height: 1.5; letter-spacing: 0.08em">Three little temptations. Zero regrets.</p>
+</div>
+<div style="flex: 3 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; text-align: center">
+<sc-for list="{{truffles}}" as="f" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<img src="{{f.img}}" alt="{{f.name}} truffles" style="width: 100%; max-width: 150px; aspect-ratio: 7 / 4; object-fit: cover; border-radius: 12px" />
+<h3 style="margin: 4px 0 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 32px; color: {{accent}}">{{f.name}}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.35">{{f.desc}}</p>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1 1 240px; min-width: 0; display: flex; gap: 16px; align-items: center">
+<img src="/_blob/2fd3ee3b4c1d0b808b07a4461dfad5e8" alt="12-piece truffle gift box" style="width: 110px; border-radius: 12px" />
+<div>
+<h3 style="margin: 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 34px; color: {{accent}}">Truffle Bundle</h3>
+<p style="margin: 2px 0 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 12px; letter-spacing: 0.06em">12-piece collection</p>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.4">Dark, White and Raspberry truffles.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="markets" style="background: #702604; color: #FEF5EC">
+<div style="max-width: 1100px; margin: 0 auto; padding: 72px 20px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 3 1 520px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 46px; line-height: 1.1; color: #FAC99E">Find us at the market</h2>
+<p style="margin: 16px 0 28px; font-size: 20px; line-height: 1.55">Fresh batches every market day. Come say hi, try a sample, and darling, have another.</p>
+<div id="market-list" style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{markets}}" as="m" hint-placeholder-count="3">
+<article style="background: #FEF5EC; color: #702604; border-radius: 20px; padding: 16px 20px; display: flex; gap: 18px; align-items: center">
+<div style="flex: 0 0 72px; text-align: center; background: #F9E1CA; border-radius: 14px; padding: 10px 0">
+<div style="font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; letter-spacing: 0.1em">{{m.mon}}</div>
+<div style="font-family: 'Cinzel', serif; font-weight: 700; font-size: 32px; line-height: 1">{{m.day}}</div>
+<div style="font-size: 13px">{{m.dow}}</div>
+</div>
+<div style="flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere">
+<h3 style="margin: 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 19px">{{m.name}}</h3>
+<p style="margin: 4px 0 0; font-size: 17px">{{m.time}}</p>
+<p class="mk-addr" style="margin: 2px 0 0; font-size: 16px"><a href="{{m.map}}" style="display: inline-block; padding: 13px 0; color: #973C10">{{m.addr}}</a></p>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+<aside style="flex: 1 1 280px; min-width: 0; align-self: flex-start; background: #FEF5EC; color: #702604; border-radius: 24px; padding: 28px">
+<p style="margin: 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; letter-spacing: 0.12em; color: #973C10">Coming soon</p>
+<h3 style="margin: 8px 0 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 44px; line-height: 1.05; color: #973C10">Online ordering</h3>
+<p style="margin: 12px 0 0; font-size: 18px; line-height: 1.5">We're not taking online orders just yet. Until then, catch us at the market. Custom orders? Ask us there.</p>
+</aside>
+</div>
+</section>
+
+<footer style="max-width: 1100px; margin: 0 auto; padding: 32px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.1em">
+<span style="font-weight: 700">That's What She Baked.</span>
+<span>Innocent until proven delicious.</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#973C10","options":["#973C10","#702604","#C35018"]},"$preview":{"width":1280,"height":4200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#973C10',
+      treats: [
+        { name: 'Cake Pops', img: '/_blob/9d395214952b22c2f8c97a8f5cfb75dd', p1: '$4.00', p6: '$22.00', p12: '$40.00' },
+        { name: 'Cakecicles', img: '/_blob/712bf7b018e0ca2d78ae599c6c37fd7d', p1: '$5.00', p6: '$28.00', p12: '$52.00' },
+        { name: 'Rice Krispies', img: '/_blob/7a7fe7a0fdf3d660c6f27352c64d2392', p1: '$4.00', p6: '$22.00', p12: '$40.00' },
+        { name: 'Pretzels', img: '/_blob/5eff8a3b96e47d5b1335d6acb9247ac1', p1: '$3.00', p6: '$16.00', p12: '$28.00' },
+        { name: 'Oreos', img: '/_blob/44980e1c552c60e717bbe1a77b87ba85', p1: '$4.00', p6: '$22.00', p12: '$40.00' }
+      ],
+      styles: [
+        { name: 'Classic', img: '/_blob/611620ec21aaa8515d6edc41a05ddad7', desc: 'A timeless look with a smooth dip and elegant drizzle.', price: 'Included' },
+        { name: 'Pearl Perfection', img: '/_blob/b75c5d32f157b9e018db29217f2f53eb', desc: 'Delicate pearls, specialty sprinkles and refined accents.', price: '+ $0.75 each' },
+        { name: 'The Grand Décor', img: '/_blob/8f7477a77008af87ad1c52e367abeca8', desc: 'Chocolate molds, flowers, edible glitter and elaborate embellishments.', price: '+ $1.50 each' }
+      ],
+      bundles: [
+        { name: 'The Sweet Little Something', img: '/_blob/ceb4ddb3f651cdfdf74884758714cb4d', size: '10-piece collection', mix: '2 each: cake pops, cakecicles, rice krispies, pretzels, Oreos' },
+        { name: 'The Darling Box', img: '/_blob/d65f3934e085b37391164627416187a4', size: '20-piece collection', mix: '4 each: cake pops, cakecicles, rice krispies, pretzels, Oreos' },
+        { name: 'The Indulgence Collection', img: '/_blob/5daca26d56ab0cb3cc586bb8f2411ec2', size: '30-piece collection', mix: '6 each: cake pops, cakecicles, rice krispies, pretzels, Oreos' },
+        { name: 'The Grand Affair', img: '/_blob/4619c9ee3ecf19f80af1bcc44affbb36', size: '50-piece collection', mix: '10 each: cake pops, cakecicles, rice krispies, pretzels, Oreos' }
+      ],
+      markets: [
+        { mon: 'DEC', day: '13', dow: 'Sat', name: '[Market name]', time: '8:00 AM – 1:00 PM', addr: '[Market address]', map: '#' },
+        { mon: 'DEC', day: '20', dow: 'Sat', name: '[Market name]', time: '8:00 AM – 1:00 PM', addr: '[Market address]', map: '#' }
+      ],
+      truffles: [
+        { name: 'Dark', img: '/_blob/713f9e9048c45e52841387fcf2853643', desc: 'Rich. Decadent. Timeless.' },
+        { name: 'White', img: '/_blob/ca3724fc1b01a007dc6ef00c7b504f5e', desc: 'Smooth. Creamy. Irresistible.' },
+        { name: 'Raspberry', img: '/_blob/7c65209f6ab183859c21abe1a41fd57d', desc: 'A burst of berry bliss.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
