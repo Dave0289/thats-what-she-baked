@@ -112,8 +112,8 @@ input,select,textarea,button{font:inherit}@media (max-width: 700px){nav[aria-lab
 <h2 style="margin: 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 72px; line-height: 1.1; color: {{accent}}">Baked Fresh</h2>
 <p style="margin: 6px 0 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: 14px; letter-spacing: 0.12em">Homemade favorites, baked in small batches.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 820px; margin: 0 auto">
-<sc-for list="{{baked}}" as="k" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; max-width: 820px; margin: 0 auto">
+<sc-for list="{{baked}}" as="k" hint-placeholder-count="4">
 <article style="background: #F9E1CA; border-radius: 22px; padding: 14px 16px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px">
 <img src="{{k.img}}" alt="{{k.name}}" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px" />
 <h3 style="margin: 4px 0 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 38px; line-height: 1.1; color: {{accent}}">{{k.name}}</h3>
@@ -175,7 +175,7 @@ input,select,textarea,button{font:inherit}@media (max-width: 700px){nav[aria-lab
 <aside style="flex: 1 1 280px; min-width: 0; align-self: flex-start; background: #FEF5EC; color: #702604; border-radius: 24px; padding: 28px">
 <p style="margin: 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; letter-spacing: 0.12em; color: #973C10">Coming soon</p>
 <h3 style="margin: 8px 0 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 44px; line-height: 1.05; color: #973C10">Online ordering</h3>
-<p style="margin: 12px 0 0; font-size: 18px; line-height: 1.5">We're not taking online orders just yet. Until then, catch us at the market.</p>
+<p style="margin: 12px 0 0; font-size: 18px; line-height: 1.5">We're not taking online orders just yet. Until then, catch us at the market or email us at <a href="mailto:thatswhatshebaked.shop@gmail.com" style="color: #702604; font-weight: 700; overflow-wrap: anywhere; display: inline-block; padding: 10px 0; margin: -10px 0">thatswhatshebaked.shop@gmail.com</a>.</p>
 </aside>
 </div>
 <div style="max-width: 1100px; margin: 0 auto; padding: 0 20px 72px">
@@ -211,7 +211,9 @@ class Component extends DCLogic {
       ],
       baked: [
         { name: 'Chocolate Chunk Cookies', img: 'images/cookie.jpg', desc: 'Thick, soft 3-inch cookies with rich chocolate chunks baked right in.', price: '$3.00 each' },
-        { name: 'Mini Cakes', img: 'images/minicake.jpg', desc: 'Little layered cakes, dressed up and perfect for sharing (or not).', price: 'Ask us at the market' }
+        { name: 'Mini Cakes', img: 'images/minicake.jpg', desc: 'Little layered cakes, dressed up and perfect for sharing (or not).', price: 'Ask us at the market' },
+        { name: 'Rosemary Parm Dinner Rolls', img: 'images/rolls_rosemary.jpg', desc: 'Soft, buttery dinner rolls baked with Parmesan and rosemary.', price: '$8.00 per dozen' },
+        { name: 'Cheddar Garlic Dinner Rolls', img: 'images/rolls_cheddar.jpg', desc: 'Soft, buttery dinner rolls baked with cheddar and garlic.', price: '$8.00 per dozen' }
       ],
       styles: [
         { name: 'Classic', img: '/_blob/611620ec21aaa8515d6edc41a05ddad7', desc: 'A timeless look with a smooth dip and elegant drizzle.', price: 'Included' },

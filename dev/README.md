@@ -61,3 +61,9 @@ Clover Hosted Checkout. The site builds a cart; a new Worker route creates a Clo
 - `images/cookie.jpg` and `images/minicake.jpg` are drawn stand-ins from `dev/tools/draw_placeholder_items.py`; replace with real photos.
 - Email in the footer: thatswhatshebaked.shop@gmail.com.
 - Old images (`pop.png`, `cakecicle.png`, `custom.png`, `t_white.png`, `t_rasp.png`) are no longer used but kept in case items come back.
+
+## 2026-12-30 (afternoon) update
+
+- Baked Fresh now has four cards in a 2 x 2 grid (one column on phones): cookies, mini cakes, Rosemary Parm Dinner Rolls and Cheddar Garlic Dinner Rolls ($8.00 per dozen).
+- Roll pictures `images/rolls_rosemary.jpg` and `images/rolls_cheddar.jpg` are drawn stand-ins (same script); replace with real photos.
+- The "Online ordering" box now includes the email link.

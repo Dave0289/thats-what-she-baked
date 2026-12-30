@@ -103,3 +103,53 @@ save(lambda cr: (mini_cake(cr, 220, 400, 170, 150, (0.97, 0.72, 0.66), 3),
                  mini_cake(cr, 490, 410, 170, 150, (0.62, 0.36, 0.20), 4),
                  mini_cake(cr, 355, 470, 170, 150, (0.99, 0.96, 0.90), 5)), "minicake.png")
 print("ok")
+
+
+def roll(cr, cx, cy, r, seed, topping):
+    """One dinner roll seen from slightly above. topping: 'rosemary' or 'cheddar'."""
+    rnd = random.Random(seed)
+    shadow(cr, cx+5, cy+r*0.55, r*1.0, r*0.35, a=0.22)
+    cr.save(); cr.translate(cx, cy); cr.scale(1, 0.82)
+    cr.arc(0, 0, r, 0, 2*math.pi); cr.restore()
+    g = cairo.RadialGradient(cx-r*0.35, cy-r*0.45, r*0.1, cx, cy, r*1.05)
+    g.add_color_stop_rgb(0, 0.96, 0.74, 0.42)
+    g.add_color_stop_rgb(0.55, 0.84, 0.52, 0.22)
+    g.add_color_stop_rgb(1, 0.62, 0.34, 0.13)
+    cr.set_source(g); cr.fill_preserve()
+    cr.save(); cr.clip()
+    # butter sheen
+    cr.save(); cr.translate(cx-r*0.3, cy-r*0.35); cr.scale(r*0.45, r*0.22); cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore()
+    cr.set_source_rgba(1, 0.95, 0.80, 0.30); cr.fill()
+    if topping == "rosemary":
+        for _ in range(26):   # parmesan
+            a = rnd.uniform(0, 2*math.pi); d = r*math.sqrt(rnd.random())*0.85
+            cr.arc(cx+d*math.cos(a), cy+d*math.sin(a)*0.8, rnd.uniform(1.6, 3.2), 0, 2*math.pi)
+            cr.set_source_rgba(1, 0.97, 0.88, 0.9); cr.fill()
+        for _ in range(16):   # rosemary needles
+            a = rnd.uniform(0, 2*math.pi); d = r*math.sqrt(rnd.random())*0.8
+            x, y = cx+d*math.cos(a), cy+d*math.sin(a)*0.8
+            t = rnd.uniform(0, math.pi)
+            cr.move_to(x-5*math.cos(t), y-5*math.sin(t)); cr.line_to(x+5*math.cos(t), y+5*math.sin(t))
+            cr.set_source_rgba(0.22, 0.38, 0.18, 0.9); cr.set_line_width(1.8); cr.stroke()
+    else:
+        for _ in range(9):    # melted cheddar
+            a = rnd.uniform(0, 2*math.pi); d = r*math.sqrt(rnd.random())*0.7
+            x, y = cx+d*math.cos(a), cy+d*math.sin(a)*0.8
+            cr.save(); cr.translate(x, y); cr.rotate(rnd.uniform(0, 3)); cr.scale(rnd.uniform(7, 13), rnd.uniform(4, 7))
+            cr.arc(0, 0, 1, 0, 2*math.pi); cr.restore()
+            cr.set_source_rgba(0.98, 0.62, 0.12, 0.85); cr.fill()
+        for _ in range(22):   # garlic + herb flecks
+            a = rnd.uniform(0, 2*math.pi); d = r*math.sqrt(rnd.random())*0.85
+            cr.arc(cx+d*math.cos(a), cy+d*math.sin(a)*0.8, rnd.uniform(1.0, 2.0), 0, 2*math.pi)
+            cr.set_source_rgba(*rnd.choice([(0.98, 0.94, 0.80, 0.9), (0.35, 0.45, 0.20, 0.8)])); cr.fill()
+    cr.restore()
+
+
+def rolls(cr, topping, seed):
+    pts = [(220, 205), (355, 190), (490, 205), (160, 330), (290, 320), (425, 320), (555, 330), (230, 440), (360, 440), (490, 440)]
+    for i, (x, y) in enumerate(pts):
+        roll(cr, x, y, 72, seed + i, topping)
+
+
+save(lambda cr: rolls(cr, "rosemary", 10), "rolls_rosemary.png")
+save(lambda cr: rolls(cr, "cheddar", 30), "rolls_cheddar.png")
