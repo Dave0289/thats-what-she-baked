@@ -51,3 +51,13 @@ Settings → Pages: deploy from branch `main`, folder `/ (root)`; custom domain 
 ## Planned next: online orders with shipping (not started)
 
 Clover Hosted Checkout. The site builds a cart; a new Worker route creates a Clover checkout session (private key as a Worker secret) and returns its URL; Clover's page takes card and shipping address; the customer returns to a thank-you page; a Clover webhook records the paid order for a private orders page. Hosted Checkout does not use Clover inventory or Clover's default tax settings, so prices and any sales tax are set by the site. Open decisions are listed in the owner's handoff file.
+
+## 2026-12-30 menu update
+
+- Removed cake pops, cakecicles, white and raspberry truffles, and the Custom Creations section.
+- Added a "Baked Fresh" section (`baked` list in `Main.dc.html`): Chocolate Chunk Cookies ($3.00 each) and Mini Cakes (price "Ask us at the market").
+- Truffles are now Dark and Dark with Caramel (both use `t_dark.png` until a real photo arrives).
+- Market section has a "Look for the pink tent" block: `images/tent.jpg` (owner's booth rendering) and an inline SVG map of Herald Court drawn by `dev/tools/make_map.py` (paste its output over the `<svg>` in `Main.dc.html`).
+- `images/cookie.jpg` and `images/minicake.jpg` are drawn stand-ins from `dev/tools/draw_placeholder_items.py`; replace with real photos.
+- Email in the footer: thatswhatshebaked.shop@gmail.com.
+- Old images (`pop.png`, `cakecicle.png`, `custom.png`, `t_white.png`, `t_rasp.png`) are no longer used but kept in case items come back.

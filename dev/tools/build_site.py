@@ -58,7 +58,7 @@ html=f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>That's What She Baked. | Innocent until proven delicious.</title>
-<meta name="description" content="Hand-dipped cake pops, cakecicles, pretzels, Oreos and truffles. Find us at local farmers markets around Punta Gorda.">
+<meta name="description" content="Hand-dipped pretzels, Oreos, rice krispies and truffles, plus fresh-baked cookies and mini cakes. Find us at the farmers market in Punta Gorda.">
 <link rel="canonical" href="https://thatswhatshebaked.shop/">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">

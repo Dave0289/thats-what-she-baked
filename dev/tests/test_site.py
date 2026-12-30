@@ -46,8 +46,8 @@ with sync_playwright() as p:
     pp=page((ROOT/'index.html').as_uri()+'#markets'); pp.wait_for_timeout(600)
     print('pub scrollWidth', pp.evaluate('document.documentElement.scrollWidth'), '| leading dot?', pp.evaluate('[...document.querySelectorAll("#market-list article p")].map(p=>p.textContent.trim())'))
     print('empty links:', pp.evaluate('[...document.querySelectorAll("a")].filter(a=>!a.textContent.trim()).length'))
-    print('nav custom ->', pp.evaluate('[...document.querySelectorAll("a")].filter(a=>/Custom Creations|Find us at the market/.test(a.textContent)).map(a=>a.textContent.trim()+"="+a.getAttribute("href"))'))
+    print('nav custom ->', pp.evaluate('[...document.querySelectorAll("a")].filter(a=>/Baked Fresh|Find us at the market/.test(a.textContent)).map(a=>a.textContent.trim()+"="+a.getAttribute("href"))'))
     print('small taps:', pp.evaluate('[...document.querySelectorAll("a,button")].filter(e=>{const r=e.getBoundingClientRect();return r.height>0&&r.height<40}).map(e=>e.textContent.trim().slice(0,25)+":"+Math.round(e.getBoundingClientRect().height))'))
-    print('h1:', pp.evaluate('document.querySelector("h1")?.textContent'), '| placeholders:', pp.evaluate('(document.body.innerText.match(/\\[[^\\]]+\\]|Instagram|@|mailto/g)||[])'))
+    print('h1:', pp.evaluate('document.querySelector("h1")?.textContent'), '| placeholders:', pp.evaluate('(document.body.innerText.match(/\\[[^\\]]+\\]|Instagram/g)||[])'))
     
     b.close()
